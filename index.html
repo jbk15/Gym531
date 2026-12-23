@@ -7,19 +7,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="5/3/1">
-<meta name="theme-color" content="#00463c">
+<meta name="theme-color" content="#0c1118">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>5/3/1 Gym Log</title>
 <meta name="description" content="A phone workout log for a 5/3/1 strength program. It opens on the next session with main lift weights, back-off sets, accessories, core and explosive work, lets you log weight and reps for every set, shows what you lifted last time with a target, and moves on to the next workout when you mark it complete. Works like a gym tracker or training log app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f1,#0d1311);--card:light-dark(#ffffff,#161f1c);--ink:light-dark(#0f1513,#edf2ee);--mute:light-dark(#5a6661,#98a59f);--line:light-dark(#dde3de,#26312d);--field:light-dark(#f1f4f0,#0f1715);--brand:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--ok:light-dark(#17724a,#7ad6a2)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c1118;--card:#161d27;--ink:#f3f5f8;--mute:#8d99ab;--line:#263142;--field:#0f151e;--brand:#1c2533;--lime:#f8a516;--coral:#f8a516;--amber:#f8a516;--onamber:#141a22;--ok:#5fd38d}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.02}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,17 +27,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <style>
-header{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
+header{background:radial-gradient(120% 90% at 85% 0%,#2a3546 0%,#121924 60%,#0c1118 100%);border-bottom:3px solid var(--amber);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
 .hwrap,.wrap{max-width:640px;margin:0 auto}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.crumbs{font-size:14px;color:var(--lime);font-weight:600}
+.crumbs{font-size:14px;color:var(--amber);font-weight:700}
 .icons{display:flex;gap:6px}
-.icons button,.navb{background:rgba(255,255,255,.12);border:0;border-radius:12px;height:44px;min-width:44px;padding:0 12px;color:#fff;font-weight:600;font-size:14px}
+.icons button,.navb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)!important;border:0;border-radius:12px;height:44px;min-width:44px;padding:0 12px;color:#fff;font-weight:600;font-size:14px}
 .title{display:flex;align-items:center;gap:10px;margin-top:14px}
-.title h1{font-size:40px;flex:1}
-.sub{color:var(--lime);font-size:15px;margin-top:6px}
+.title h1{font-size:46px;flex:1}
+.sub{color:#c9d1dc;font-size:15px;margin-top:6px}
 .status{margin-top:10px;font-size:13px;color:#cfe3d6}
-.tag{display:inline-block;background:var(--lime);color:var(--brand);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.tag{display:inline-block;background:var(--amber);color:var(--onamber);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:6px}
 </style>
 <header>
   <div class="hwrap">
@@ -61,12 +61,14 @@ header{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inse
 <style>
 main{padding:14px 12px 120px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.card h2{font-size:20px}
+.card h2{font-size:24px}
+.card{border-radius:14px}
 .khead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .kicker{font-size:13px;color:var(--mute);font-weight:600}
+.card .khead h2::before{content:"";display:inline-block;width:4px;height:.8em;background:var(--amber);border-radius:2px;margin-right:8px;vertical-align:-1px}
 .ex{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .ex:first-of-type{border-top:0;margin-top:8px;padding-top:0}
-.exname{font-weight:600;font-size:17px}
+.exname{font-weight:700;font-size:18px}
 .scheme{color:var(--mute);font-size:14px}
 .last{font-size:14px;margin-top:4px;color:var(--mute)}
 .last b{color:var(--ink);font-weight:600}
@@ -78,15 +80,15 @@ main{padding:14px 12px 120px}
 .row input{width:100%;height:46px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;font:16px Inter,sans-serif;text-align:center;padding:0 4px}
 .row input::placeholder{color:var(--mute);opacity:.75}
 .chk{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:20px;font-weight:700;color:var(--mute)}
-.chk.on{background:var(--brand);border-color:var(--brand);color:var(--lime)}
+.chk.on{background:var(--amber);border-color:var(--amber);color:var(--onamber)}
 .row.amrap .lab b{color:var(--coral)}
 .row.bw,.units.bw{grid-template-columns:72px minmax(0,1fr) 48px}
 .units{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr) 48px;gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
 .note{font-size:14px;color:var(--mute);margin-top:6px}
 .opt{font-size:12px;font-weight:700;color:var(--coral);margin-left:6px}
 .done{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
-.done button{display:block;width:100%;max-width:640px;margin:0 auto;height:56px;border:0;border-radius:14px;background:var(--coral);color:#fff;font:700 18px "Inter Tight",sans-serif}
-.done button.was{background:var(--brand);color:var(--lime)}
+.done button{display:block;width:100%;max-width:640px;margin:0 auto;height:56px;border:0;border-radius:14px;background:var(--amber);color:var(--onamber);font:800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 8px 24px rgba(248,165,22,.25)}
+.done button.was{background:var(--card);color:var(--ok);border:1px solid var(--line);box-shadow:none}
 .prog{font-size:13px;color:var(--mute);text-align:center;margin:-4px 0 10px}
 </style>
 <main><div class="wrap" id="main"></div></main>
@@ -103,7 +105,7 @@ main{padding:14px 12px 120px}
 label.f{display:block;font-size:13px;color:var(--mute);font-weight:600}
 label.f input,label.f select{display:block;width:100%;height:46px;margin-top:4px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;font:16px Inter,sans-serif;padding:0 10px}
 .panel h3{font-size:17px;margin:18px 0 8px}
-.save{width:100%;height:50px;margin-top:16px;border:0;border-radius:12px;background:var(--brand);color:var(--lime);font-weight:700}
+.save{width:100%;height:50px;margin-top:16px;border:0;border-radius:12px;background:var(--amber);color:var(--onamber);font-weight:700}
 .hist{list-style:none;padding:0;margin:0}
 .hist li button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;display:flex;justify-content:space-between;gap:8px}
 .hist small{color:var(--mute)}
@@ -258,11 +260,10 @@ function render(){
     }else{
       if(!b.ex.length)h+=`<p class="note">Nothing extra today.</p>`;
       for(const e of b.ex){
-        const last=lastFor(e.id,v),t=target(e,last);
+        const last=lastFor(e.id,v),md=mode(e),t=(md.nw&&!last)?{txt:"First time: log what you get",w:""}:target(e,last);
         h+=`<div class="ex"><div class="exname">${esc(e.name)}${b.opt?'<span class="opt">optional</span>':""}</div><div class="scheme">${e.sets} sets × ${esc(e.reps)}${e.cat?" · "+esc(e.cat):""}</div>`;
         if(last)h+=`<div class="last">Last time (C${last.s.c} W${last.s.w}): <b>${esc(last.sets.map(fmtSet).join(" · "))}</b></div>`;
         if(!(b.light&&!last))h+=`<div class="target">${esc(t.txt)}</div>`;
-        const md=mode(e);
         h+=unitsRow(md)+`<div class="sets">${setRows(e.id,e.sets,Array.from({length:e.sets},(_,i)=>`<b>Set ${i+1}</b>`),Array(e.sets).fill(t.w),Array(e.sets).fill(String(e.reps).split("-").pop().replace(/\D.*$/,"")),-1,md)}</div></div>`;
       }
     }
