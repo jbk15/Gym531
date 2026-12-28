@@ -218,10 +218,11 @@ function target(ex,last){
   const top=parseInt(String(ex.reps).split("-").pop())||0;
   const ws=last.sets.map(z=>parseFloat(z.w)).filter(n=>!isNaN(n));
   const lw=ws.length?Math.max(...ws):null;
-  const hit=top&&last.sets.length>=ex.sets&&last.sets.every(z=>(parseInt(z.r)||0)>=top);
+  const tot=last.sets.slice(0,ex.sets).reduce((a,z)=>a+(parseInt(z.r)||0),0),need=Math.ceil(top*ex.sets*0.95);
+  const hit=top&&last.sets.length>=ex.sets&&tot>=need;
   if(lw==null)return {txt:hit?"Hit the top of the range: add weight or a harder variation":"Beat last time's reps",w:""};
   const nw=lw+Math.max(5,r5(lw*0.05));
-  return hit?{txt:`Target: ${nw} lb (you hit ${top} on every set)`,w:nw}:{txt:`Target: ${lw} lb, beat last time's reps`,w:lw};
+  return hit?{txt:`Target: ${nw} lb (${tot} of ${top*ex.sets} reps last time)`,w:nw}:{txt:`Target: ${lw} lb, get ${need}+ total reps to move up (${tot} last time)`,w:lw};
 }
 
 function cur(){return sessions[key(view)]||{...view,entries:{}}}
