@@ -220,7 +220,8 @@ function target(ex,last){
   const lw=ws.length?Math.max(...ws):null;
   const hit=top&&last.sets.length>=ex.sets&&last.sets.every(z=>(parseInt(z.r)||0)>=top);
   if(lw==null)return {txt:hit?"Hit the top of the range: add weight or a harder variation":"Beat last time's reps",w:""};
-  return hit?{txt:`Target: ${lw+5} lb (you hit ${top} on every set)`,w:lw+5}:{txt:`Target: ${lw} lb, beat last time's reps`,w:lw};
+  const nw=lw+Math.max(5,r5(lw*0.05));
+  return hit?{txt:`Target: ${nw} lb (you hit ${top} on every set)`,w:nw}:{txt:`Target: ${lw} lb, beat last time's reps`,w:lw};
 }
 
 function cur(){return sessions[key(view)]||{...view,entries:{}}}
