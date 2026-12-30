@@ -303,7 +303,7 @@ $("main").addEventListener("input",e=>{
   const s=editSession(),id=t.dataset.id,i=+t.dataset.i;
   const a=(s.entries[id]||[]).slice();while(a.length<=i)a.push({w:"",r:"",ok:false});
   a[i]={...a[i],[t.dataset.f]:t.value};s.entries={...s.entries,[id]:a};s.updatedAt=Date.now();
-  if(t.dataset.f==="w"&&t.value!==""){const sets=t.closest(".sets");sets.querySelectorAll(`input[data-f="w"]`).forEach(x=>{if(+x.dataset.i>i&&x.value==="")x.placeholder=t.value})}
+  if(t.dataset.f==="w"&&t.value!==""&&t.dataset.id!=="main"){const sets=t.closest(".sets");sets.querySelectorAll(`input[data-f="w"]`).forEach(x=>{if(+x.dataset.i>i&&x.value==="")x.placeholder=t.value})}
   queueSession(key(view));
 });
 $("main").addEventListener("click",e=>{
