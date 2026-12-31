@@ -82,6 +82,7 @@ main{padding:14px 12px 4px}
 .chk{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:20px;font-weight:700;color:var(--mute)}
 .chk.on{background:var(--amber);border-color:var(--amber);color:var(--onamber)}
 .row.amrap .lab b{color:var(--coral)}
+.row.ck{grid-template-columns:72px minmax(0,1fr) 48px}
 .row.bw,.units.bw{grid-template-columns:72px minmax(0,1fr) 48px}
 .units{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr) 48px;gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
 .note{font-size:14px;color:var(--mute);margin-top:6px}
@@ -148,7 +149,7 @@ label.f input,label.f select{display:block;width:100%;height:46px;margin-top:4px
 
 <script>
 {
-const LIB={"lib":[["Bench day",[["Shoulder press","Seated DB shoulder press","Seated DB shoulder press","Seated DB shoulder press","DB row"],["Vertical pull","Pull ups","Neutral-grip pull up","Weighted pull up","—"],["Horizontal row","DB row","Chest-supported DB row (incline bench)","Meadows row","—"],["Biceps","BB curl","Incline DB curl","Hammer curl","—"]]],["Squat day",[["Hip hinge","RDL","RDL","RDL","Leg curls"],["Quads (machine)","Leg press","Hack squat","Leg press","—"],["Calves","Standing calf raise","Seated calf raise","Single-leg standing calf raise","—"],["none","—","—","—","—"]]],["Press day",[["Flat press","CG bench","CG bench","CG bench","Chin ups"],["Horizontal row","BB row (overhand)","Pendlay row","Helms row","—"],["Vertical pull","Lat pulldown (V grip)","Wide-grip lat pulldown","Single-arm pulldown","—"],["Triceps","Skull crushers","Weighted dip","Triceps pressdown","—"]]],["Deadlift day",[["Squat pattern","Front squat","Front squat","Front squat","Hanging leg raises"],["Single leg","Walking lunges","Bulgarian split squat","Walking lunges","—"],["Hamstrings","Leg curls","Nordic ham curl","Seated leg curl","—"],["Calves","Seated calf raise","Standing calf raise","Seated calf raise","—"]]]],
+const LIB={"lib":[["Bench day",[["Shoulder press","Seated DB shoulder press","Seated DB shoulder press","Seated DB shoulder press","DB row"],["Vertical pull","Pull ups","Neutral-grip pull up","Weighted pull up","—"],["Horizontal row","DB row","Chest-supported DB row (incline bench)","Meadows row","—"],["Biceps","BB curl","Incline DB curl","Hammer curl","—"]]],["Squat day",[["Hip hinge","RDL","RDL","RDL","Leg curls"],["Quads (machine)","Leg press","Hack squat","Leg press","—"],["Calves","Standing calf raise","Seated calf raise","Single-leg standing calf raise","—"],["Hip flexors","Cable hip flexion","Cable hip flexion","Cable hip flexion","—"]]],["Press day",[["Flat press","CG bench","CG bench","CG bench","Chin ups"],["Horizontal row","BB row (overhand)","Pendlay row","Helms row","—"],["Vertical pull","Lat pulldown (V grip)","Wide-grip lat pulldown","Single-arm pulldown","—"],["Triceps","Skull crushers","Weighted dip","Triceps pressdown","—"]]],["Deadlift day",[["Squat pattern","Front squat","Front squat","Front squat","Hanging leg raises"],["Single leg","Walking lunges","Bulgarian split squat","Walking lunges","—"],["Hamstrings","Leg curls","Nordic ham curl","Seated leg curl","—"],["Calves","Seated calf raise","Standing calf raise","Seated calf raise","—"]]]],
 "core":[["Hanging leg raises 3x10-15","Cable crunch 3x12-15","Weighted crunch 3x10-12","V sit-ups 3x12-15"],["Med ball rotational side slam 3x8 each side","Landmine Russian twist 3x8 each side","Seated Russian twist 3x15 each side","Cable woodchop 3x10 each side"],["Weighted plank 3x45-60 sec","Ab wheel rollouts 3x8-12","Long-lever plank 3x30-45 sec","Weighted plank 3x45-60 sec"],["Pallof press 3x10 each side","Suitcase carry 3x40 yds each hand","Half-kneeling Pallof press 3x10 each side","Side plank 3x30-45 sec each side"]],
 "xl":[["Rotational med ball shot put 3x5 each side","Rotational med ball scoop toss 3x5 each side","Landmine rotational punch 3x5 each side","Battle rope rotational slams 3x15 sec"],["Box jumps 3x5","Squat jumps 3x5","Explosive DB step-ups 3x5 each leg","Broad jumps 3x5"],["Med ball chest pass 3x5","Med ball punch throw from guard 3x5 each side","Plyometric push up 3x5","Med ball overhead slam 3x5"],["Lateral bounds 3x5 each side","Kettlebell swings 3x10","Switch-lunge jumps 3x5 each leg","Lateral hurdle hops, two feet 3x10"]]};
 
@@ -174,15 +175,45 @@ const key=v=>`c${v.c}-w${v.w}-d${v.d}`;
 const ord=v=>(v.c-1)*28+(v.w-1)*4+v.d;
 const phase=c=>(c-1)%4+1;
 
-function tm(li,c,w){const L=LIFTS[li];return settings.orm[L.k]*settings.pct/100+(c-1)*2*L.inc+(w>=4?L.inc:0)}
+function tm(li,c,w){const L=LIFTS[li];return r5(settings.orm[L.k]*settings.pct/100)+(c-1)*2*L.inc+(w>=4?L.inc:0)}
 function parseScheme(str){const m=str.match(/^(.*?)\s+(\d+)x(.+)$/);return m?{name:m[1],sets:+m[2],reps:m[3]}:{name:str,sets:3,reps:""}}
 
+
+// ---- Warm-up and speed (sources: NeroMMA, Bangtao, Teo, JT Performance, Wendler) ----
+const HIP_PHASE={
+ 1:[{name:"Hip CARs (slow hip circles)",sets:2,reps:"5 each way",u:"reps",ph:"5",note:"Slow, full circles, only the hip moves. Set 1 left leg, set 2 right. NeroMMA phase 1: find your range."},
+    {name:"90/90 switches",sets:2,reps:"5 each side",u:"reps",ph:"5",note:"Sit with both knees at 90°, rotate to switch sides slowly, no momentum. NeroMMA phase 1."}],
+ 2:[{name:"90/90 PAILs & RAILs",sets:2,reps:"1 each side",u:"rounds",ph:"1",note:"Press front knee and ankle into the floor, ramping from easy to 80–100% effort. Then lift them off the floor and hold 5 sec. Relax, sink deeper, repeat. NeroMMA phase 2."}],
+ 3:[{name:"Paused lateral lunge",sets:2,reps:"6 each side",wl:"lb",ph:"6",note:"3 sec pause at the bottom. Bodyweight first; add a plate, KB or DBs once it's easy. Plate under the heel if it lifts. NeroMMA phase 3."}],
+ 4:[{name:"Slow-motion kicks",sets:2,reps:"5 each leg",u:"reps",ph:"5",note:"Kick in slow motion with full control through the top. NeroMMA phase 4: put the range into the skill."}]};
+const KNEE={name:"High-knee hold, no hands",sets:2,reps:"10–60 sec",u:"sec",ph:"10",note:"Hold the knee as high as you can with the hip flexors only: no hands, no leaning back. Set 1 left, set 2 right. Start at 10 sec, then 20, 30, up to 40–60. NeroMMA."};
+const BANG={1:{name:"Couch stretch with hip circles",sets:2,reps:"60–90 sec",u:"sec",ph:"60",note:"Back foot up the wall. Circle the back hip, find the sticky spot, then move the spine through bends, twists and side bends. Back off if it pinches. Bangtao. Set 1 left, set 2 right."},
+ 3:{name:"Leg-on-box kick mobility",sets:2,reps:"60–90 sec",u:"sec",ph:"60",note:"Foot on a box or wall at a height where the hips still move. Hips and feet square, reach to the top foot then the bottom foot, changing the angle each rep. Bangtao. Set 1 left, set 2 right."}};
+const DRILLS={name:"A-skips, B-skips, straight-leg bounds",sets:1,reps:"2 × 20 m each",chk:1,note:"JT's sprint warm-up."};
+const POGO={name:"Pogo hops",sets:2,reps:"20",u:"reps",ph:"20",note:"Light and rhythmic, quick off the ground, stay tall and stiff. Teo's light tier."};
+const UPWU=[{name:"Two-dumbbell pullover",sets:2,reps:"10",wl:"lb",ph:"10",note:"Warm-up, light. JT."},{name:"Cable Y raise",sets:2,reps:"10",wl:"lb",ph:"10",note:"Warm-up, light. JT."}];
+const SPEED={
+ 1:()=>[{name:"Sprints",sets:3,reps:"20–30 m",chk:1,note:"Build up and hit top speed for the last 10–20 m. Walk back, rest about 3 min (JT: ~1 min per 10 m). Stop if you slow down."},
+        {name:"Broad jumps",sets:4,reps:"3",wl:"in",wlab:"best in",ph:"3",note:"Every jump max effort, stick the landing. Rest 2 min. Log your best distance. JT."}],
+ 3:()=>[{name:"Sprint-and-stop",sets:3,reps:"3",u:"reps",ph:"3",note:"Sprint 10 m, then stop as hard as you can in as few steps as possible. Rest about 1–2 min. JT (deceleration)."},
+        {name:"Box jumps",sets:4,reps:"3",wl:"in",wlab:"box in",ph:"3",note:"Step down, don't jump down. Rest 2 min. Raise the box when every rep is quick and easy. JT, Wendler, Teo."}],
+ 0:()=>[{name:"Smith machine bench throw",sets:4,reps:"4",wl:"lb",ph:"4",note:"Light enough to throw fast: release the bar, catch it. Rest 2 min, stop when speed drops. Swap: band plyo push-up. JT."}],
+ 2:c=>[c%2?{name:"Rotational med ball shot put",sets:3,reps:"3 each side",wl:"lb",wlab:"ball lb",ph:"3",note:"Max intent, pivot the back foot. Rest 2 min. Keep the same ball: speed is the goal, not weight. JT throws guideline (10–20 reps)."}
+            :{name:"Med ball punch throw from guard",sets:3,reps:"3 each side",wl:"lb",wlab:"ball lb",ph:"3",note:"Throw from your stance like a punch, max intent. Rest 2 min. Keep the same ball. JT throws guideline (10–20 reps)."}]};
+function warmBlocks(v,p){
+  const lower=v.d===1||v.d===3,out=[];
+  if(lower){
+    out.push({h:"Warm-up: hips",k:`NeroMMA phase ${p} of 4 + Bangtao`,ex:[KNEE,BANG[v.d],...HIP_PHASE[p]],light:2});
+    out.push({h:"Warm-up: plyos",k:"Light, bouncy",ex:[DRILLS,POGO],light:2});
+  }else out.push({h:"Warm-up",k:"Shoulders",ex:UPWU,light:2});
+  out.push({h:"Speed",k:"Every rep fast. Stop when speed drops.",ex:SPEED[v.d](v.c),light:2});
+  return out.map(b=>({...b,ex:b.ex.map(e=>({...e,id:"wu:"+e.name}))}));
+}
 function plan(v){
   const p=phase(v.c),bbb=p===4,W=WEEKS[v.w-1],T=tm(v.d,v.c,v.w),L=LIFTS[v.d];
   const blocks=[];
-  const x=parseScheme(LIB.xl[v.d][(v.c-1)%4]);
-  blocks.push({h:"Explosive",k:"Do first, after a light warm-up. Fast, full intent.",ex:[{...x,id:x.name}],light:1});
-  blocks.push({h:`${L.n} – ${W.t}`,k:`Training max ${T.toFixed(1)} lb`,main:W.s.map(([pc,rp])=>({pc,rp,w:r5(T*pc)}))});
+  blocks.push(...warmBlocks(v,p));
+  blocks.push({h:`${L.n} – ${W.t}`,k:`Training max ${T} lb`,main:W.s.map(([pc,rp])=>({pc,rp,w:r5(T*pc)}))});
   if(!W.dl){
     const sp=bbb?W.b:W.f;
     blocks.push({h:bbb?"Boring But Big":"Back-off sets",k:bbb?`5 sets of 10 at ${Math.round(sp*100)}%`:`3 sets of 5–8 at ${Math.round(sp*100)}%`,supp:{w:r5(T*sp),sets:bbb?5:3,reps:bbb?"10":"5-8"}});
@@ -229,14 +260,15 @@ function cur(){return sessions[key(view)]||{...view,entries:{}}}
 function entry(id,n){const s=cur();const a=(s.entries[id]||[]).slice();while(a.length<n)a.push({w:"",r:"",ok:false});return a}
 
 const BW=/^(hanging leg raises|pull ups|neutral-grip pull up|chin ups|v sit-ups|long-lever plank|side plank|box jumps|squat jumps|broad jumps|lateral bounds|switch-lunge jumps|lateral hurdle hops|plyometric push up|nordic ham curl|ab wheel rollouts|battle rope)/i;
-function mode(e){const nw=BW.test(e.name),r=String(e.reps);return {nw,unit:/sec/.test(r)?"sec":/yds/.test(r)?"yds":"reps"}}
-function unitsRow(m){return m&&m.nw?`<div class="units bw"><span></span><span>${m.unit}</span><span></span></div>`:`<div class="units"><span></span><span>lb</span><span>${m?m.unit:"reps"}</span><span></span></div>`}
+function mode(e){if(e.chk)return {nw:true,chk:true,unit:""};if(e.u||e.wl)return {nw:!e.wl,unit:e.u||"reps",wl:e.wlab||e.wl};const nw=BW.test(e.name),r=String(e.reps);return {nw,unit:/sec/.test(r)?"sec":/yds/.test(r)?"yds":"reps"}}
+function unitsRow(m){if(m&&m.chk)return "";return m&&m.nw?`<div class="units bw"><span></span><span>${m.unit}</span><span></span></div>`:`<div class="units"><span></span><span>${m&&m.wl?m.wl:"lb"}</span><span>${m?m.unit:"reps"}</span><span></span></div>`}
 function setRows(id,n,labels,phW,phR,amrapIdx,m){
   const a=entry(id,n),nw=m&&m.nw;
-  return a.slice(0,n).map((z,i)=>`<div class="row${nw?" bw":""}${i===amrapIdx?" amrap":""}">
+  const ck=m&&m.chk;
+  return a.slice(0,n).map((z,i)=>`<div class="row${ck?" ck":nw?" bw":""}${i===amrapIdx?" amrap":""}">
     <div class="lab">${labels[i]}</div>
-    ${nw?"":`<input aria-label="Weight, set ${i+1}" inputmode="decimal" type="number" step="any" data-id="${esc(id)}" data-i="${i}" data-f="w" value="${esc(z.w??"")}" placeholder="${esc(phW[i]??"")}">`}
-    <input aria-label="${m?m.unit:"Reps"}, set ${i+1}" inputmode="numeric" type="number" data-id="${esc(id)}" data-i="${i}" data-f="r" value="${esc(z.r??"")}" placeholder="${esc(phR[i]??"")}">
+    ${ck?"<span></span>":nw?"":`<input aria-label="Weight, set ${i+1}" inputmode="decimal" type="number" step="any" data-id="${esc(id)}" data-i="${i}" data-f="w" value="${esc(z.w??"")}" placeholder="${esc(phW[i]??"")}">`}
+    ${ck?"":`<input aria-label="${m?m.unit:"Reps"}, set ${i+1}" inputmode="numeric" type="number" data-id="${esc(id)}" data-i="${i}" data-f="r" value="${esc(z.r??"")}" placeholder="${esc(phR[i]??"")}">`}
     <button class="chk${z.ok?" on":""}" data-id="${esc(id)}" data-i="${i}" data-n="${n}" aria-label="Set ${i+1} done" aria-pressed="${!!z.ok}">✓</button>
   </div>`).join("");
 }
@@ -262,11 +294,12 @@ function render(){
     }else{
       if(!b.ex.length)h+=`<p class="note">Nothing extra today.</p>`;
       for(const e of b.ex){
-        const last=lastFor(e.id,v),md=mode(e),t=(md.nw&&!last)?{txt:"First time: log what you get",w:""}:target(e,last);
-        h+=`<div class="ex"><div class="exname">${esc(e.name)}${b.opt?'<span class="opt">optional</span>':""}</div><div class="scheme">${e.sets} sets × ${esc(e.reps)}${e.cat?" · "+esc(e.cat):""}</div>`;
+        const last=lastFor(e.id,v),md=mode(e),t=b.light===2?{txt:"",w:""}:(md.nw&&!last)?{txt:"First time: log what you get",w:""}:target(e,last);
+        h+=`<div class="ex"><div class="exname">${esc(e.name)}${b.opt?'<span class="opt">optional</span>':""}</div><div class="scheme">${e.sets>1?e.sets+" sets × ":""}${esc(e.reps)}${e.cat?" · "+esc(e.cat):""}</div>`;
         if(last)h+=`<div class="last">Last time (C${last.s.c} W${last.s.w}): <b>${esc(last.sets.map(fmtSet).join(" · "))}</b></div>`;
-        if(!(b.light&&!last))h+=`<div class="target">${esc(t.txt)}</div>`;
-        h+=unitsRow(md)+`<div class="sets">${setRows(e.id,e.sets,Array.from({length:e.sets},(_,i)=>`<b>Set ${i+1}</b>`),Array(e.sets).fill(t.w),Array(e.sets).fill(String(e.reps).split("-").pop().replace(/\D.*$/,"")),-1,md)}</div></div>`;
+        if(e.note)h+=`<p class="note">${esc(e.note)}</p>`;
+        if(b.light!==2&&!(b.light&&!last))h+=`<div class="target">${esc(t.txt)}</div>`;
+        h+=unitsRow(md)+`<div class="sets">${setRows(e.id,e.sets,Array.from({length:e.sets},(_,i)=>`<b>Set ${i+1}</b>`),Array(e.sets).fill(t.w),Array(e.sets).fill(e.ph??String(e.reps).split("-").pop().replace(/\D.*$/,"")),-1,md)}</div></div>`;
       }
     }
     h+=`</section>`;
@@ -311,7 +344,7 @@ $("main").addEventListener("click",e=>{
   const s=editSession(),id=b.dataset.id,i=+b.dataset.i,row=b.parentElement;
   const a=(s.entries[id]||[]).slice();while(a.length<=i)a.push({w:"",r:"",ok:false});
   const z={...a[i]},on=!z.ok;z.ok=on;
-  if(on){const wi=row.querySelector('input[data-f="w"]')||{placeholder:"",value:""},ri=row.querySelector('input[data-f="r"]');const prev=row.previousElementSibling?.querySelector('input[data-f="w"]');const pw=wi.placeholder||(prev?prev.value:"");if(z.w===""&&pw){z.w=pw;wi.value=z.w}if(z.r===""&&ri.placeholder){z.r=ri.placeholder;ri.value=z.r}}
+  if(on){const wi=row.querySelector('input[data-f="w"]')||{placeholder:"",value:""},ri=row.querySelector('input[data-f="r"]');const prev=row.previousElementSibling?.querySelector('input[data-f="w"]');const pw=wi.placeholder||(prev?prev.value:"");if(z.w===""&&pw){z.w=pw;wi.value=z.w}if(z.r===""&&ri&&ri.placeholder){z.r=ri.placeholder;ri.value=z.r}}
   a[i]=z;s.entries={...s.entries,[id]:a};s.updatedAt=Date.now();
   b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
   queueSession(key(view));
