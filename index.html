@@ -179,36 +179,40 @@ function tm(li,c,w){const L=LIFTS[li];return r5(settings.orm[L.k]*settings.pct/1
 function parseScheme(str){const m=str.match(/^(.*?)\s+(\d+)x(.+)$/);return m?{name:m[1],sets:+m[2],reps:m[3]}:{name:str,sets:3,reps:""}}
 
 
-// ---- Warm-up and speed (sources: NeroMMA, Bangtao, Teo, JT Performance, Wendler) ----
-const HIP_PHASE={
- 1:[{name:"Hip CARs (slow hip circles)",sets:2,reps:"5 each way",u:"reps",ph:"5",note:"Slow, full circles, only the hip moves. Set 1 left leg, set 2 right. NeroMMA phase 1: find your range."},
-    {name:"90/90 switches",sets:2,reps:"5 each side",u:"reps",ph:"5",note:"Sit with both knees at 90°, rotate to switch sides slowly, no momentum. NeroMMA phase 1."}],
- 2:[{name:"90/90 PAILs & RAILs",sets:2,reps:"1 each side",u:"rounds",ph:"1",note:"Press front knee and ankle into the floor, ramping from easy to 80–100% effort. Then lift them off the floor and hold 5 sec. Relax, sink deeper, repeat. NeroMMA phase 2."}],
- 3:[{name:"Paused lateral lunge",sets:2,reps:"6 each side",wl:"lb",ph:"6",note:"3 sec pause at the bottom. Bodyweight first; add a plate, KB or DBs once it's easy. Plate under the heel if it lifts. NeroMMA phase 3."}],
- 4:[{name:"Slow-motion kicks",sets:2,reps:"5 each leg",u:"reps",ph:"5",note:"Kick in slow motion with full control through the top. NeroMMA phase 4: put the range into the skill."}]};
-const KNEE={name:"High-knee hold, no hands",sets:2,reps:"10–60 sec",u:"sec",ph:"10",note:"Hold the knee as high as you can with the hip flexors only: no hands, no leaning back. Set 1 left, set 2 right. Start at 10 sec, then 20, 30, up to 40–60. NeroMMA."};
-const BANG={1:{name:"Couch stretch with hip circles",sets:2,reps:"60–90 sec",u:"sec",ph:"60",note:"Back foot up the wall. Circle the back hip, find the sticky spot, then move the spine through bends, twists and side bends. Back off if it pinches. Bangtao. Set 1 left, set 2 right."},
- 3:{name:"Leg-on-box kick mobility",sets:2,reps:"60–90 sec",u:"sec",ph:"60",note:"Foot on a box or wall at a height where the hips still move. Hips and feet square, reach to the top foot then the bottom foot, changing the angle each rep. Bangtao. Set 1 left, set 2 right."}};
-const DRILLS={name:"A-skips, B-skips, straight-leg bounds",sets:1,reps:"2 × 20 m each",chk:1,note:"JT's sprint warm-up."};
-const POGO={name:"Pogo hops",sets:2,reps:"20",u:"reps",ph:"20",note:"Light and rhythmic, quick off the ground, stay tall and stiff. Teo's light tier."};
-const UPWU=[{name:"Two-dumbbell pullover",sets:2,reps:"10",wl:"lb",ph:"10",note:"Warm-up, light. JT."},{name:"Cable Y raise",sets:2,reps:"10",wl:"lb",ph:"10",note:"Warm-up, light. JT."}];
-const SPEED={
- 1:()=>[{name:"Sprints",sets:3,reps:"20–30 m",chk:1,note:"Build up and hit top speed for the last 10–20 m. Walk back, rest about 3 min (JT: ~1 min per 10 m). Stop if you slow down."},
-        {name:"Broad jumps",sets:4,reps:"3",wl:"in",wlab:"best in",ph:"3",note:"Every jump max effort, stick the landing. Rest 2 min. Log your best distance. JT."}],
- 3:()=>[{name:"Sprint-and-stop",sets:3,reps:"3",u:"reps",ph:"3",note:"Sprint 10 m, then stop as hard as you can in as few steps as possible. Rest about 1–2 min. JT (deceleration)."},
-        {name:"Box jumps",sets:4,reps:"3",wl:"in",wlab:"box in",ph:"3",note:"Step down, don't jump down. Rest 2 min. Raise the box when every rep is quick and easy. JT, Wendler, Teo."}],
- 0:()=>[{name:"Smith machine bench throw",sets:4,reps:"4",wl:"lb",ph:"4",note:"Light enough to throw fast: release the bar, catch it. Rest 2 min, stop when speed drops. Swap: band plyo push-up. JT."}],
- 2:c=>[c%2?{name:"Rotational med ball shot put",sets:3,reps:"3 each side",wl:"lb",wlab:"ball lb",ph:"3",note:"Max intent, pivot the back foot. Rest 2 min. Keep the same ball: speed is the goal, not weight. JT throws guideline (10–20 reps)."}
-            :{name:"Med ball punch throw from guard",sets:3,reps:"3 each side",wl:"lb",wlab:"ball lb",ph:"3",note:"Throw from your stance like a punch, max intent. Rest 2 min. Keep the same ball. JT throws guideline (10–20 reps)."}]};
+// ---- Warm-up, speed and cool-down. Sources cross-checked: NeroMMA, Bangtao, Teo (x2), JT Performance, Wendler ----
+// One hip item + one light plyo + one sprint drill + one jump on lower days; warm-up + one speed move on upper days.
+// Rotating items change each cycle of the 4-cycle block (p = 1..4).
+const NERO={1:{name:"90/90 switches",sets:2,reps:"5 each side",u:"reps",ph:"5",note:"Both knees at 90°, rotate to switch sides slowly, no momentum. Find your range. NeroMMA phase 1."},
+ 2:{name:"90/90 PAILs & RAILs",sets:2,reps:"1 each side",u:"rounds",ph:"1",note:"Press front knee and ankle into the floor, ramping to 80–100% effort, then lift them off and hold 5 sec. Relax, sink deeper, repeat. NeroMMA phase 2."},
+ 3:{name:"Paused lateral lunge",sets:2,reps:"6 each side",wl:"lb",ph:"6",note:"3 sec pause at the bottom. Bodyweight first, add a plate, KB or DBs once easy. NeroMMA phase 3."},
+ 4:{name:"Slow-motion kicks",sets:2,reps:"5 each leg",u:"reps",ph:"5",note:"Kick in slow motion with full control through the top. NeroMMA phase 4."}};
+const KNEE={name:"High-knee hold, no hands",sets:2,reps:"10–60 sec",u:"sec",ph:"10",note:"Knee as high as you can with the hip flexors only: no hands, no leaning back. Set 1 left, set 2 right. 10 sec → 20 → 30 → 40–60 over time. NeroMMA."};
+const JTDR={name:"A-skips, B-skips, straight-leg bounds",sets:1,reps:"2 × 20 m each",chk:1,note:"Sprint prep. JT."};
+const TEO={1:{name:"Pogo hops",sets:2,reps:"20",u:"reps",ph:"20",note:"Light and rhythmic, quick off the ground, stay tall. Teo (light tier)."},
+ 2:{name:"Skips on the spot",sets:2,reps:"20",u:"reps",ph:"20",note:"Find a rhythm, drive into the floor, stay upright. Teo (light tier)."},
+ 3:{name:"Split leaps",sets:2,reps:"20",u:"reps",ph:"20",note:"Rhythmic switching in a split stance, light and springy. Teo (light tier)."},
+ 4:{name:"Step-in toe taps",sets:2,reps:"20",u:"reps",ph:"20",note:"Drop in and spend as little time on the ground as possible, stay stiff. Teo (reactivity)."}};
+const SPR={name:"Sprints",sets:3,reps:"20–30 m",chk:1,note:"Build up and hit top speed for the last 10–20 m. Walk back, rest ~3 min (JT: 1 min per 10 m). Stop if you slow down."};
+const STOP={name:"Sprint-and-stop",sets:3,reps:"3",u:"reps",ph:"3",note:"Sprint 10 m, then stop as hard as you can in as few steps as possible. Rest ~1–2 min. JT (deceleration)."};
+const J=(name,reps,wl,wlab,note)=>({name,sets:reps.includes("side")?3:4,reps,wl,wlab,u:wl?undefined:"reps",ph:"3",note:note+" Rest 2 min, every rep max effort, stop when they slow down."});
+const JUMP={
+ 1:{1:J("Broad jumps","3","in","best in","Stick the landing, log your best distance. JT, Teo, Wendler."),2:J("Lateral bounds","3 each side",null,null,"Bound sideways off one leg, land soft and hold a beat. Side-to-side power for footwork."),3:J("Broad jumps","3","in","best in","Stick the landing, log your best distance. JT, Teo, Wendler."),4:J("Lateral bounds","3 each side",null,null,"Bound sideways off one leg, land soft and hold a beat. Side-to-side power for footwork.")},
+ 3:{1:J("Box jumps","3","in","box in","Step down, don't jump down. Raise the box when every rep is quick. Wendler, Teo."),2:J("Squat jumps","3",null,null,"Jump as high as you can, land soft, reset each rep. Wendler."),3:J("Box jumps","3","in","box in","Step down, don't jump down. Raise the box when every rep is quick. Wendler, Teo."),4:J("Squat jumps","3",null,null,"Jump as high as you can, land soft, reset each rep. Wendler.")}};
+const UPWU={name:"Two-dumbbell pullover + cable Y raise",sets:2,reps:"10 each",chk:1,note:"Light, as a pair. JT's upper warm-up."};
+const BENCH=p=>p%2?{name:"Smith machine bench throw",sets:4,reps:"4",wl:"lb",ph:"4",note:"Light enough to throw fast: release the bar, catch it. Rest 2 min, stop when speed drops. JT."}
+                  :{name:"Band plyo push-up",sets:4,reps:"4",u:"reps",ph:"4",note:"Explode off the floor so the hands leave the ground. Rest 2 min, stop when speed drops. JT."};
+const THROW={1:"Rotational med ball shot put",2:"Med ball punch throw from guard",3:"Rotational med ball scoop toss",4:"Med ball chest pass"};
+const PRESS=p=>({name:THROW[p],sets:3,reps:p===4?"5":"3 each side",wl:"lb",wlab:"ball lb",ph:p===4?"5":"3",note:"Max intent, rest 2 min. Same ball each time: speed is the goal, not weight. JT (throws 10–20 reps)."+(p<4?" Pivot the back foot, don't lean.":"")});
+const STRETCH={1:{name:"Couch stretch with hip circles",sets:2,reps:"60–90 sec",u:"sec",ph:"60",note:"Back foot up the wall. Circle the back hip, find the sticky spot, move the spine through bends and twists. Set 1 left, set 2 right. Bangtao."},
+ 3:{name:"Leg-on-box kick mobility",sets:2,reps:"60–90 sec",u:"sec",ph:"60",note:"Foot on a box or wall, hips square, reach to the top foot then the bottom foot, changing angle each rep. Set 1 left, set 2 right. Bangtao."}};
 function warmBlocks(v,p){
-  const lower=v.d===1||v.d===3,out=[];
-  if(lower){
-    out.push({h:"Warm-up: hips",k:`NeroMMA phase ${p} of 4 + Bangtao`,ex:[KNEE,BANG[v.d],...HIP_PHASE[p]],light:2});
-    out.push({h:"Warm-up: plyos",k:"Light, bouncy",ex:[DRILLS,POGO],light:2});
-  }else out.push({h:"Warm-up",k:"Shoulders",ex:UPWU,light:2});
-  out.push({h:"Speed",k:"Every rep fast. Stop when speed drops.",ex:SPEED[v.d](v.c),light:2});
-  return out.map(b=>({...b,ex:b.ex.map(e=>({...e,id:"wu:"+e.name}))}));
+  const out=[];
+  if(v.d===1)out.push({h:"Warm-up",k:"Hips, then sprint prep",ex:[KNEE,JTDR]},{h:"Speed",k:"Every rep fast. Stop when speed drops.",ex:[SPR,JUMP[1][p]]});
+  else if(v.d===3)out.push({h:"Warm-up",k:`Hips (NeroMMA phase ${p} of 4), then light plyos`,ex:[NERO[p],TEO[p]]},{h:"Speed",k:"Every rep fast. Stop when speed drops.",ex:[STOP,JUMP[3][p]]});
+  else out.push({h:"Warm-up",k:"Shoulders",ex:[UPWU]},{h:"Speed",k:"Every rep fast. Stop when speed drops.",ex:[v.d===0?BENCH(p):PRESS(p)]});
+  return out.map(b=>({...b,light:2,ex:b.ex.map(e=>({...e,id:"wu:"+e.name}))}));
 }
+function coolBlock(v){return STRETCH[v.d]?[{h:"Cool-down stretch",k:"After the session",light:2,ex:[{...STRETCH[v.d],id:"wu:"+STRETCH[v.d].name}]}]:[]}
 function plan(v){
   const p=phase(v.c),bbb=p===4,W=WEEKS[v.w-1],T=tm(v.d,v.c,v.w),L=LIFTS[v.d];
   const blocks=[];
@@ -223,6 +227,7 @@ function plan(v){
   blocks.push({h:"Accessories",k:W.dl?"Deload week: optional, go light.":bbb?"BBB cycle: one accessory, 5x10":`3 sets of ${acc[0]?.reps||""} reps`,ex:acc,opt:!!W.dl});
   const co=parseScheme(LIB.core[v.d][(v.c-1)%4]);
   blocks.push({h:"Core",k:"End of session",ex:[{...co,id:co.name}],light:1});
+  blocks.push(...coolBlock(v));
   return {p,bbb,W,T,L,blocks};
 }
 
